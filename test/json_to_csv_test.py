@@ -1,8 +1,10 @@
-from pathlib import Path
-from json_to_csv.convertor import convert
 import tempfile
 import unittest
+from pathlib import Path
+
 import pandas as pd
+
+from json_to_csv.convertor import convert
 
 
 class MyTestCase(unittest.TestCase):
