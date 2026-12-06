@@ -1,0 +1,40 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import pandas as pd
+
+from json_to_csv.convertor import convert
+
+
+class MyTestCase(unittest.TestCase):
+    def test_convert_writes_expected_csv(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp = Path(tmp_dir)
+            input_json = tmp / "sample.json"
+            output_csv = tmp / "sample.csv"
+
+            # Sample JSON records
+            input_json.write_text(
+                '[{"name": "Alice", "age": 20}, {"name": "Bob", "age": 22}]',
+                encoding="utf-8",
+            )
+
+            # Calling convert()
+            convert(str(input_json), str(output_csv))
+
+            # Verifying output file and CSV contents
+            self.assertTrue(output_csv.exists())
+
+            df = pd.read_csv(output_csv)
+            self.assertIsInstance(df, pd.DataFrame)
+            assert isinstance(df, pd.DataFrame)
+
+            self.assertEqual(list(df.columns), ["name", "age"])
+            self.assertEqual(len(df), 2)
+            self.assertEqual(df.loc[0, "name"], "Alice")
+            self.assertEqual(df.loc[1, "age"], 22)
+
+
+if __name__ == '__main__':
+    unittest.main()
